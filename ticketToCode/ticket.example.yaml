@@ -1,0 +1,9 @@
+key: PROJ-123
+summary: Ajouter un logger structuré dans app.py
+description: >
+  Ajouter un logger JSON niveau INFO dans app.py.
+  Logguer chaque appel à la fonction main() avec un champ 'request_id' si disponible.
+  Créer un test unitaire minimal.
+labels: [auto-coder, logging]
+notes: |
+  Contexte: projet de test minimal pour valider ticketToCode.

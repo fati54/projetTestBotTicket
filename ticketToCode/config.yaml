@@ -1,0 +1,11 @@
+branch_prefix: "feature"
+commit_template: "[{issue}] {summary}"
+file_globs:
+  - "**/*.py"
+  - "**/*.ts"
+  - "**/*.tsx"
+  - "**/*.js"
+tests:
+  command: "pytest -q"
+open_pr: false
+comment_out_dir: "comments"
