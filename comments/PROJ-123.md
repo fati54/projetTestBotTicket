@@ -1,6 +1,6 @@
 # Rapport local pour `PROJ-123`
 
-- **Branche locale** : `feature/PROJ-123-ajouter-un-log-dans-main-tests`
+- **Branche locale** : `feature/PROJ-123-ajouter-un-log-info-et-lever-valueerror-sur-error-fixer-les`
 
 - **Tests** : ÉCHEC ❌
 
@@ -8,7 +8,8 @@
 - `patches/PROJ-123.patch`
 
 ## Backups créés
-- `./bu_app.py`
+- `./bu_20250905-025226_app.py`
+- `tests/bu_test_app.py`
 
 ## Application du patch
 - Complète ✅ (aucun rejet)
