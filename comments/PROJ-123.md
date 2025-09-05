@@ -8,15 +8,10 @@
 - `patches/PROJ-123.patch`
 
 ## Backups créés
-- `./bu_20250905-024545_app.py`
+- `./bu_app.py`
 
 ## Application du patch
-- Partielle ⚠️ (1 rejet(s))
-_Voir les fichiers `.rej` pour les détails._
-
-## Retrys
-- retry#1: rejets restants (patches/PROJ-123_retry1.patch)
-- retry#2: rejets restants (patches/PROJ-123_retry2.patch)
+- Complète ✅ (aucun rejet)
 
 —
 _Généré en mode offline (pas de PR, pas de commentaire Jira)_

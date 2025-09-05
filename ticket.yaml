@@ -1,14 +1,45 @@
 key: PROJ-123
-summary: Ajouter un log dans main() + tests
+summary: Ajouter un log INFO et lever ValueError sur "error" + fixer les tests
 description: |
-  Modifie app.py pour logger un message INFO "main called: {name}" avant de retourner.
-  Si name == "error", lever ValueError("bad name").
-  Crée tests/test_app_logger.py pour valider.
-  Réponds UNIQUEMENT par un bloc de patch git valide:
-  ```diff
+  CONTEXTE (source de vérité)
+  Le fichier `app.py` ACTUEL est :
+  ---
+  <<APP_PY>>
+  ---
+
+  OBJECTIF
+  1) Dans `app.py` :
+     - Lever `ValueError("bad name")` si `name == "error"`.
+     - Logger un message INFO "main called: {name}" à chaque appel (logger nommé "app").
+  2) Dans les tests :
+     - S'assurer qu'il y a `tests/conftest.py` qui ajoute la racine au sys.path (pour `from app import main`).
+     - Dans `tests/test_app.py` :
+       * `test_main_ok` : `main("you") == "Hello, you!"`
+       * `test_main_error` : `main("error")` lève `ValueError`
+       * (optionnel) si caplog est présent, on peut aussi vérifier qu'un log INFO est émis.
+
+  CONTRAINTES DE SORTIE (TRÈS IMPORTANT)
+  - Réponds STRICTEMENT par UN SEUL bloc de patch git valide, sans aucun autre texte.
+  - Utilise des entêtes EXACTES `--- a/<path>` et `+++ b/<path>`.
+  - **N'utilise jamais** de chemins commençant par `./`.
+  - **N'inclus pas** de lignes `index ...`.
+  - **Pas** de balises ```diff ou ``` — uniquement le diff.
+  - Le diff peut contenir plusieurs fichiers (ex. création de tests). Pour un nouveau fichier, utiliser `--- /dev/null` puis `+++ b/<path>`.
+
+  FORMAT EXACT ATTENDU
   --- a/app.py
   +++ b/app.py
   @@
-  ...
-  ```
+  <modifs ici>
+
+  --- a/tests/test_app.py
+  +++ b/tests/test_app.py
+  @@
+  <modifs ici>
+
+  --- /dev/null
+  +++ b/tests/conftest.py
+  @@
+  <contenu ici>
+
 labels: [auto-coder]
