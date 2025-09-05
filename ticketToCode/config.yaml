@@ -1,25 +1,16 @@
 branch_prefix: "feature"
-commit_template: "[{issue}] {summary}"
+commit_template: "[{issue}] {summary}"   # <= IMPORTANT : {issue}, pas {key}
 
 file_globs:
-  - "**/*.py"
-  - "**/*.ts"
-  - "**/*.tsx"
-  - "**/*.js"
+  - "*.py"
+  - "tests/**/*.py"
+
+apply:
+  auto_apply: true
+  auto_commit: true
+  commit_even_if_rejects: false
+  mode: "reject"
+  write_patch: true
 
 tests:
   command: "pytest -q"
-
-open_pr: false
-comment_out_dir: "comments"
-patch_out_dir: "patches"
-
-apply:
-  mode: "reject"   # 'reject' (tolérant) ou 'strict'
-
-backup_prefix: "bu_"
-sanitize_patch: true
-
-retry:
-  enabled: true
-  max_attempts: 2
