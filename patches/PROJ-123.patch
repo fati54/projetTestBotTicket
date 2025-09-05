@@ -1,9 +1,8 @@
 --- a/app.py
 +++ b/app.py
-@@ -1,6 +1,9 @@
+@@ -1,4 +1,7 @@
  def main(name: str):
-+    import logging
-+    logging.basicConfig(level=logging.INFO)
 +    if name == "error":
 +        raise ValueError("bad name")
++    print(f"main called: {name}")
      return f"Hello, {name}!"
