@@ -1,29 +1,37 @@
-import os, re, subprocess
+import os, re, requests
 
-SYSTEM = "Tu es un assistant de dev. Tu proposes un plan concis, puis un patch en diff unifié."
+SYSTEM = (
+    "Tu es un assistant de dev. "
+    "Tu renvoies STRICTEMENT un unique bloc de patch git valide entre ```diff et ```."
+)
 
-def call_llm(prompt):
-    model = os.getenv("MODEL_NAME","qwen2.5-coder:latest")
-    if os.getenv("OLLAMA_HOST"):
-        import requests
-        r = requests.post(os.getenv("OLLAMA_HOST")+"/api/generate", json={"model": model, "prompt": prompt, "stream": False})
-        r.raise_for_status()
-        return r.json()["response"]
-    else:
-        from openai import OpenAI
-        client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
-        resp = client.chat.completions.create(
-            model="gpt-4o-mini",
-            messages=[{"role":"system","content":SYSTEM},{"role":"user","content":prompt}],
-            temperature=0.2,
-        )
-        return resp.choices[0].message.content
+def call_llm(prompt: str) -> str:
+    host = os.getenv("OLLAMA_HOST", "http://localhost:11434")
+    model = os.getenv("MODEL_NAME", "qwen2.5-coder:latest")
+    final_prompt = f"""{SYSTEM}
 
-def extract_diff(llm_text):
-    m = re.search(r"```diff(.*?)```", llm_text, re.S)
-    return m.group(1).strip() if m else None
+Consignes:
+- Réponds STRICTEMENT par UN SEUL bloc:
+```diff
+<patch ici>
+```
+- Pas de texte avant/après.
+- Patch git unifié avec entêtes --- a/ et +++ b/.
 
-def apply_diff(diff_text):
-    with open("tmp.patch","w", encoding="utf-8") as f: 
-        f.write(diff_text + "\n")
-    return subprocess.run(["git","apply","--whitespace=fix","tmp.patch"]).returncode == 0
+Demande:
+{prompt}
+"""
+    r = requests.post(
+        f"{host}/api/generate",
+        json={"model": model, "prompt": final_prompt, "stream": False},
+        timeout=180,
+    )
+    r.raise_for_status()
+    return r.json().get("response", "")
+
+def extract_diff(text: str) -> str:
+    m = re.search(r"```diff(.*?)```", text, re.S)
+    if m:
+        return m.group(1).strip()
+    m2 = re.search(r"(?m)(---\s+a/|diff\s+--git\s)", text)
+    return text[m2.start():].strip() if m2 else ""

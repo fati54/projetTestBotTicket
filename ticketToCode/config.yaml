@@ -1,11 +1,25 @@
 branch_prefix: "feature"
 commit_template: "[{issue}] {summary}"
+
 file_globs:
   - "**/*.py"
   - "**/*.ts"
   - "**/*.tsx"
   - "**/*.js"
+
 tests:
   command: "pytest -q"
+
 open_pr: false
 comment_out_dir: "comments"
+patch_out_dir: "patches"
+
+apply:
+  mode: "reject"   # 'reject' (tolérant) ou 'strict'
+
+backup_prefix: "bu_"
+sanitize_patch: true
+
+retry:
+  enabled: true
+  max_attempts: 2

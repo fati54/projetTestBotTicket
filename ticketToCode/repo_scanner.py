@@ -1,19 +1,26 @@
-import subprocess, os, glob, yaml
+import glob, os, subprocess, yaml
 
-def git_root():
-    return subprocess.check_output(["git","rev-parse","--show-toplevel"]).decode().strip()
+def git_root() -> str:
+    return subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip()
 
 def list_files(patterns):
-    root = git_root()
     files = []
-    for p in patterns:
-        files += glob.glob(os.path.join(root, p), recursive=True)
-    return [f for f in files if os.path.isfile(f)]
+    for pat in patterns:
+        files.extend(glob.glob(pat, recursive=True))
+    return files
 
 def read_config():
-    with open("config.yaml", "r") as f:
-        return yaml.safe_load(f)
+    return yaml.safe_load(open("config.yaml", "r"))
 
 def read_ticket(path):
-    with open(path, "r") as f:
-        return yaml.safe_load(f)
+    return yaml.safe_load(open(path, "r"))
+
+def try_read(path, max_kb=64):
+    if not os.path.exists(path): return ""
+    try:
+        data = open(path, "r", encoding="utf-8").read()
+        if len(data.encode("utf-8")) <= max_kb*1024:
+            return data
+    except Exception:
+        return ""
+    return ""

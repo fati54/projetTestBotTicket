@@ -1,0 +1,14 @@
+key: PROJ-123
+summary: Ajouter un log dans main() + tests
+description: |
+  Modifie app.py pour logger un message INFO "main called: {name}" avant de retourner.
+  Si name == "error", lever ValueError("bad name").
+  Crée tests/test_app_logger.py pour valider.
+  Réponds UNIQUEMENT par un bloc de patch git valide:
+  ```diff
+  --- a/app.py
+  +++ b/app.py
+  @@
+  ...
+  ```
+labels: [auto-coder]
