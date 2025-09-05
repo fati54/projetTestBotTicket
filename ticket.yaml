@@ -1,14 +1,12 @@
-key: PROJ-123
-summary: Ajouter un logger simple et lever ValueError sur "error"
-description: |
-  Dans app.py :
-  - Logger INFO "main called: {name}" via logger "app"
-  - Lever ValueError("bad name") si name == "error"
-  Tests :
-  - test_main_ok (retour)
-  - test_main_error (exception)
-
-  CONTRAINTES DE SORTIE:
-  - Fournir un DIFF GIT UNIFIÉ PROPRE
-  - PAS de ```diff, PAS de "diff --git", PAS de "index ...", PAS de chemins './...'
-  - Entêtes OBLIGATOIRES: '--- a/<path>' et '+++ b/<path>'
+id: TCK-123
+title: Ajouter un filtrage par date dans app.py
+description: >
+  L’utilisateur peut passer ?from=YYYY-MM-DD&to=YYYY-MM-DD,
+  et on filtre la liste renvoyée. Si invalides => 400.
+acceptance_criteria:
+  - Sans paramètres => comportement actuel inchangé
+  - Paramètres valides => liste filtrée
+  - Paramètres invalides => 400 avec message clair
+tests:
+  - tests/test_dates.py::test_filter_from_to_ok
+  - tests/test_dates.py::test_invalid_params_400

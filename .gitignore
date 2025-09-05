@@ -1,7 +1,13 @@
-.venv/
-**/.venv/
+# Python
 __pycache__/
 *.pyc
-.DS_Store
+.venv/
+
+# Agent
+patches/*.diff
+patches/current.diff
+
+# Outils
 .idea/
 .vscode/
+
